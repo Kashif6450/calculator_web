@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Calculator</h1>
+      <nav class="calculator-menu" aria-label="Calculator options">
+        <label for="calculator-category">Category</label>
+        <select id="calculator-category">
+          <option value="mathematical">Mathematical</option>
+          <option value="fitness">Fitness &amp; Health</option>
+          <option value="financial">Financial</option>
+          <option value="miscellaneous">Miscellaneous</option>
+        </select>
+        <div id="math-tool-menu" class="subtype-menu">
+          <label for="math-tool">Tool</label>
+          <select id="math-tool">
+            <option value="calculator">Calculator</option>
+            <option value="algebra">Algebraic Equation Solver</option>
+            <option value="calculus">Calculus Calculator</option>
+            <option value="trigonometry">Trigonometry Calculator</option>
+            <option value="shapes">Area &amp; Volume Calculator</option>
+            <option value="graphing">Graphing Calculator</option>
+            <option value="fraction">Fraction Calculator</option>
+            <option value="percentage">Percentage Calculator</option>
+            <option value="random">Random Number Generator</option>
+            <option value="triangle">Triangle Calculator</option>
+            <option value="standard-deviation">Standard Deviation Calculator</option>
+          </select>
+        </div>
+        <div id="math-mode-controls" class="math-mode-controls">
+          <label for="calculator-mode">Mode</label>
+          <select id="calculator-mode">
+            <option value="basic">Basic</option>
+            <option value="scientific">Scientific</option>
+          </select>
+          <button id="angle-mode" class="angle-mode" type="button" hidden>DEG</button>
+        </div>
+        <div id="fitness-tool-menu" class="subtype-menu" hidden>
+          <label for="fitness-tool">Tool</label>
+          <select id="fitness-tool">
+            <option value="bmi">BMI</option>
+            <option value="body-fat">Body fat %</option>
+            <option value="calorie">Calorie Calculator</option>
+            <option value="bmr">BMR Calculator</option>
+            <option value="ideal-weight">Ideal Weight Calculator</option>
+            <option value="pace">Pace Calculator</option>
+            <option value="pregnancy">Pregnancy Calculator</option>
+            <option value="pregnancy-conception">Pregnancy Conception Calculator</option>
+            <option value="due-date">Due Date Calculator</option>
+          </select>
+        </div>
+        <div id="misc-tool-menu" class="subtype-menu" hidden>
+          <label for="misc-tool">Tool</label>
+          <select id="misc-tool">
+            <option value="age">Age</option>
+            <option value="date">Date Calculator</option>
+            <option value="time">Time Calculator</option>
+            <option value="hours">Hours Calculator</option>
+            <option value="gpa">GPA Calculator</option>
+            <option value="grade">Grade Calculator</option>
+            <option value="concrete">Concrete Calculator</option>
+            <option value="subnet">Subnet Calculator</option>
+            <option value="password">Password Generator</option>
+            <option value="conversion">Conversion Calculator</option>
+          </select>
+        </div>
+        <div id="financial-tool-menu" class="subtype-menu" hidden>
+          <label for="financial-tool">Tool</label>
+          <select id="financial-tool">
+            <option value="mortgage">Mortgage Calculator</option>
+            <option value="loan">Loan Calculator</option>
+            <option value="auto-loan">Auto Loan Calculator</option>
+            <option value="interest">Interest Calculator</option>
+            <option value="payment">Payment Calculator</option>
+            <option value="retirement">Retirement Calculator</option>
+            <option value="amortization">Amortization Calculator</option>
+            <option value="investment">Investment Calculator</option>
+            <option value="inflation">Inflation Calculator</option>
+            <option value="finance">Finance Calculator</option>
+            <option value="income-tax">Income Tax Calculator</option>
+            <option value="compound-interest">Compound Interest Calculator</option>
+            <option value="salary">Salary Calculator</option>
+            <option value="interest-rate">Interest Rate Calculator</option>
+            <option value="sales-tax">Sales Tax Calculator</option>
+          </select>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <span id="memory-indicator" class="memory-indicator" hidden>M</span>
+        <button id="theme-open" class="menu-button" type="button" aria-label="Choose a theme" title="Themes">Themes</button>
+        <button id="settings-open" class="menu-button" type="button" aria-label="Open settings" title="Settings">Settings</button>
+        <button id="mode-toggle" class="menu-button" type="button" aria-label="Switch to light mode" title="Toggle light or dark mode">Dark</button>
+      </div>
+    </header>
+
+    <main id="math-calculator" class="calculator" aria-label="Calculator">
+      <div class="display" aria-live="polite">
+        <div id="expression" class="expression">&nbsp;</div>
+        <div id="result" class="result">0</div>
+      </div>
+
+      <div class="scientific-keys" hidden>
+        <button class="key key-scientific" data-function="sin">sin</button>
+        <button class="key key-scientific" data-function="cos">cos</button>
+        <button class="key key-scientific" data-function="tan">tan</button>
+        <button class="key key-scientific" data-function="ln">ln</button>
+        <button class="key key-scientific" data-function="asin">sin⁻¹</button>
+        <button class="key key-scientific" data-function="acos">cos⁻¹</button>
+        <button class="key key-scientific" data-function="atan">tan⁻¹</button>
+        <button class="key key-scientific" data-function="log">log</button>
+        <button class="key key-scientific" data-function="sqrt">√x</button>
+        <button class="key key-scientific" data-function="invsqrt">1/√x</button>
+        <button class="key key-scientific" data-action="square">x²</button>
+        <button class="key key-scientific" data-insert="^">xʸ</button>
+        <button class="key key-scientific" data-action="reciprocal">1/x</button>
+        <button class="key key-scientific" data-insert="pi">π</button>
+        <button class="key key-scientific" data-insert="e">e</button>
+        <button class="key key-scientific" data-insert="!">n!</button>
+        <button class="key key-scientific" data-function="exp">eˣ</button>
+        <button class="key key-scientific" data-function="pow10">10ˣ</button>
+        <button class="key key-scientific" data-action="log-base">logₐ</button>
+        <button class="key key-scientific" data-action="y-root">ʸ√x</button>
+        <button class="key key-scientific" data-insert="(">(</button>
+        <button class="key key-scientific" data-insert=")">)</button>
+      </div>
+
+      <div class="keys">
+        <button class="key key-action" data-action="clear" aria-label="Clear">AC</button>
+        <button class="key key-action" data-action="backspace" aria-label="Delete">&larr;</button>
+        <button class="key key-action" data-value="%" aria-label="Percent">%</button>
+        <button class="key key-operator" data-value="/" aria-label="Divide">&divide;</button>
+        <button class="key key-action" data-action="memory-clear">MC</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key key-operator" data-value="*" aria-label="Multiply">&times;</button>
+        <button class="key key-action" data-action="memory-recall">MR</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key key-operator" data-value="-" aria-label="Subtract">&minus;</button>
+        <button class="key key-action" data-action="memory-add">M+</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key key-operator" data-value="+" aria-label="Add">+</button>
+        <button class="key key-action" data-action="memory-subtract">M−</button>
+
+        <button class="key key-zero" data-value="0">0</button>
+        <button class="key" data-value=".">.</button>
+        <button class="key" data-value="," aria-label="Comma">,</button>
+        <button class="key key-equals" data-action="equals" aria-label="Equals">=</button>
+      </div>
+    </main>
+
+    <main id="algebra-calculator" class="calculator utility-calculator" aria-labelledby="algebra-heading" hidden>
+      <h2 id="algebra-heading">Algebraic Equation Solver</h2>
+      <p class="tool-description">Solve one-variable polynomial equations through degree 4. Example: x^2 - 5x + 6 = 0</p>
+      <label class="tool-field" for="algebra-equation">Equation
+        <input id="algebra-equation" type="text" value="x^2 - 5x + 6 = 0" autocomplete="off" spellcheck="false" />
+      </label>
+      <button id="solve-equation" class="menu-button tool-button" type="button">Solve equation</button>
+      <p id="algebra-result" class="tool-result" aria-live="polite">Enter a polynomial equation in x.</p>
+    </main>
+
+    <main id="calculus-calculator" class="calculator utility-calculator" aria-labelledby="calculus-heading" hidden>
+      <h2 id="calculus-heading">Numerical Calculus</h2>
+      <p class="tool-description">Estimate a derivative at x or a definite integral over the given interval.</p>
+      <label class="tool-field" for="calculus-expression">f(x)
+        <input id="calculus-expression" type="text" value="x^2" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="form-grid">
+        <label class="tool-field" for="calculus-x">Derivative at x
+          <input id="calculus-x" type="number" value="2" step="any" inputmode="decimal" />
+        </label>
+        <label class="tool-field" for="integral-lower">Lower bound
+          <input id="integral-lower" type="number" value="0" step="any" inputmode="decimal" />
+        </label>
+        <label class="tool-field" for="integral-upper">Upper bound
+          <input id="integral-upper" type="number" value="1" step="any" inputmode="decimal" />
+        </label>
+      </div>
+      <div class="tool-actions">
+        <button id="calculate-derivative" class="menu-button tool-button" type="button">Derivative</button>
+        <button id="calculate-integral" class="menu-button tool-button" type="button">Definite integral</button>
+      </div>
+      <p id="calculus-result" class="tool-result" aria-live="polite">Enter f(x) and choose a calculation.</p>
+    </main>
+
+    <main id="trigonometry-calculator" class="calculator utility-calculator" aria-labelledby="trigonometry-heading" hidden>
+      <h2 id="trigonometry-heading">Trigonometry Calculator</h2>
+      <div class="form-grid">
+        <label class="tool-field" for="trig-function">Function
+          <select id="trig-function">
+            <option value="sin">Sine</option>
+            <option value="cos">Cosine</option>
+            <option value="tan">Tangent</option>
+            <option value="asin">Inverse sine</option>
+            <option value="acos">Inverse cosine</option>
+            <option value="atan">Inverse tangent</option>
+          </select>
+        </label>
+        <label class="tool-field" for="trig-angle">Angle or value
+          <input id="trig-angle" type="number" value="30" step="any" inputmode="decimal" />
+        </label>
+        <label class="tool-field" for="trig-unit">Angle unit
+          <select id="trig-unit">
+            <option value="degrees">Degrees</option>
+            <option value="radians">Radians</option>
+          </select>
+        </label>
+      </div>
+      <button id="calculate-trig" class="menu-button tool-button" type="button">Calculate</button>
+      <p id="trig-result" class="tool-result" aria-live="polite">Enter an angle or value.</p>
+    </main>
+
+    <main id="shape-calculator" class="calculator utility-calculator" aria-labelledby="shape-heading" hidden>
+      <h2 id="shape-heading">Area &amp; Volume Calculator</h2>
+      <label class="tool-field" for="shape-type">Shape
+        <select id="shape-type">
+          <option value="circle">Circle</option>
+          <option value="rectangle">Rectangle</option>
+          <option value="square">Square</option>
+          <option value="triangle">Triangle</option>
+          <option value="sphere">Sphere</option>
+          <option value="cube">Cube</option>
+          <option value="rectangular-prism">Rectangular prism</option>
+          <option value="cylinder">Cylinder</option>
+          <option value="cone">Cone</option>
+        </select>
+      </label>
+      <div class="form-grid">
+        <label id="shape-field-a" class="tool-field" for="shape-a">Radius
+          <input id="shape-a" type="number" min="0" step="any" inputmode="decimal" />
+        </label>
+        <label id="shape-field-b" class="tool-field" for="shape-b" hidden>Width
+          <input id="shape-b" type="number" min="0" step="any" inputmode="decimal" />
+        </label>
+        <label id="shape-field-c" class="tool-field" for="shape-c" hidden>Height
+          <input id="shape-c" type="number" min="0" step="any" inputmode="decimal" />
+        </label>
+      </div>
+      <button id="calculate-shape" class="menu-button tool-button" type="button">Calculate</button>
+      <p id="shape-result" class="tool-result" aria-live="polite">Enter the dimensions.</p>
+    </main>
+
+    <main id="graphing-calculator" class="calculator utility-calculator graphing-calculator" aria-labelledby="graphing-heading" hidden>
+      <h2 id="graphing-heading">Graphing Calculator</h2>
+      <label class="tool-field" for="graph-expression">y =
+        <input id="graph-expression" type="text" value="sin(x)" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="form-grid graph-ranges">
+        <label class="tool-field" for="graph-x-min">x min<input id="graph-x-min" type="number" value="-10" step="any" /></label>
+        <label class="tool-field" for="graph-x-max">x max<input id="graph-x-max" type="number" value="10" step="any" /></label>
+        <label class="tool-field" for="graph-y-min">y min<input id="graph-y-min" type="number" value="-2" step="any" /></label>
+        <label class="tool-field" for="graph-y-max">y max<input id="graph-y-max" type="number" value="2" step="any" /></label>
+      </div>
+      <button id="plot-graph" class="menu-button tool-button" type="button">Plot graph</button>
+      <canvas id="graph-canvas" aria-label="Graph of the entered function"></canvas>
+      <p id="graph-result" class="tool-result" aria-live="polite">Enter a function of x.</p>
+    </main>
+
+    <main id="tool-placeholder" class="calculator utility-calculator" aria-labelledby="placeholder-heading" hidden>
+      <h2 id="placeholder-heading">Calculator</h2>
+      <p id="placeholder-message" class="tool-description">This calculator is listed and will be implemented in a future update.</p>
+    </main>
+
+    <main id="age-calculator" class="calculator utility-calculator" aria-labelledby="age-heading" hidden>
+      <h2 id="age-heading">Age Calculator</h2>
+      <p class="tool-description">Calculate your age in years, months, and days.</p>
+      <label class="tool-field" for="birth-date">Date of birth
+        <input id="birth-date" type="date" required />
+      </label>
+      <button id="calculate-age" class="menu-button tool-button" type="button">Calculate age</button>
+      <p id="age-result" class="tool-result" aria-live="polite">Enter your date of birth.</p>
+    </main>
+
+    <main id="bmi-calculator" class="calculator utility-calculator" aria-labelledby="bmi-heading" hidden>
+      <h2 id="bmi-heading">BMI Calculator</h2>
+      <p class="tool-description">Enter your weight and height to calculate BMI.</p>
+      <label class="tool-field" for="weight-kg">Weight (kg)
+        <input id="weight-kg" type="number" min="1" max="500" step="0.1" inputmode="decimal" />
+      </label>
+      <label class="tool-field" for="height-cm">Height (cm)
+        <input id="height-cm" type="number" min="50" max="300" step="0.1" inputmode="decimal" />
+      </label>
+      <button id="calculate-bmi" class="menu-button tool-button" type="button">Calculate BMI</button>
+      <p id="bmi-result" class="tool-result" aria-live="polite">Enter your weight and height.</p>
+    </main>
+
+    <main id="body-fat-calculator" class="calculator utility-calculator body-fat-calculator" aria-labelledby="body-fat-heading" hidden>
+      <h2 id="body-fat-heading">Body Fat Percentage</h2>
+      <p class="tool-description">U.S. Navy circumference estimate.</p>
+      <div class="measurement-grid">
+        <label class="tool-field" for="bodyfat-sex">Formula
+          <select id="bodyfat-sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </label>
+        <label class="tool-field" for="bodyfat-height">Height (cm)
+          <input id="bodyfat-height" type="number" min="100" max="250" step="0.1" inputmode="decimal" />
+        </label>
+        <label class="tool-field" for="bodyfat-waist">Waist / abdomen (cm)
+          <input id="bodyfat-waist" type="number" min="30" max="250" step="0.1" inputmode="decimal" />
+        </label>
+        <label class="tool-field" for="bodyfat-neck">Neck (cm)
+          <input id="bodyfat-neck" type="number" min="15" max="100" step="0.1" inputmode="decimal" />
+        </label>
+        <label id="bodyfat-hip-field" class="tool-field" for="bodyfat-hip" hidden>Hip (cm)
+          <input id="bodyfat-hip" type="number" min="30" max="250" step="0.1" inputmode="decimal" disabled />
+        </label>
+      </div>
+      <button id="calculate-body-fat" class="menu-button tool-button" type="button">Calculate body fat</button>
+      <p id="bodyfat-result" class="tool-result" aria-live="polite">Add measurements to estimate.</p>
+    </main>
+
+    <dialog id="theme-dialog" class="preferences-dialog">
+      <div class="dialog-heading">
+        <h2>Choose a theme</h2>
+        <button class="dialog-close" type="button" data-close-dialog="theme-dialog" aria-label="Close themes">×</button>
+      </div>
+      <div class="theme-options">
+        <article class="theme-card theme-card-classic">
+          <div class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>Classic</h3>
+          <p>Clean, familiar colors and a calm background.</p>
+          <button class="menu-button" type="button" data-apply-theme="classic">Apply</button>
+        </article>
+        <article class="theme-card theme-card-cyber">
+          <div class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>Cyber Funk</h3>
+          <p>Neon accents over a vivid, futuristic backdrop.</p>
+          <button class="menu-button" type="button" data-apply-theme="cyber">Apply</button>
+        </article>
+        <article class="theme-card theme-card-wood">
+          <div class="theme-preview" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>Wooden</h3>
+          <p>Warm wood tones and soft, natural contrast.</p>
+          <button class="menu-button" type="button" data-apply-theme="wood">Apply</button>
+        </article>
+      </div>
+      <p id="theme-status" class="preference-status" aria-live="polite"></p>
+    </dialog>
+
+    <dialog id="settings-dialog" class="preferences-dialog">
+      <div class="dialog-heading">
+        <h2>Settings</h2>
+        <button class="dialog-close" type="button" data-close-dialog="settings-dialog" aria-label="Close settings">×</button>
+      </div>
+      <div class="settings-options">
+        <label>Font style
+          <select data-setting="font">
+            <option value="system">System</option>
+            <option value="rounded">Rounded</option>
+            <option value="serif">Serif</option>
+            <option value="mono">Monospace</option>
+          </select>
+        </label>
+        <label>Calculator display
+          <select data-setting="display">
+            <option value="natural">Natural</option>
+            <option value="seven-segment">7-segment</option>
+          </select>
+        </label>
+        <label>Button theme
+          <select data-setting="buttonStyle">
+            <option value="default">Theme default</option>
+            <option value="gradient">Gradient</option>
+            <option value="neon">Neon</option>
+            <option value="wood">Wood grain</option>
+          </select>
+        </label>
+        <label>Calculator case
+          <select data-setting="caseStyle">
+            <option value="glass">Glass</option>
+            <option value="solid">Solid</option>
+            <option value="outlined">Outlined</option>
+          </select>
+        </label>
+        <label>Background
+          <select data-setting="background">
+            <option value="theme">Theme default</option>
+            <option value="plain">Plain</option>
+            <option value="pattern">Patterned</option>
+          </select>
+        </label>
+        <label>Button shape
+          <select data-setting="buttonShape">
+            <option value="rounded">Rounded</option>
+            <option value="square">Square</option>
+            <option value="pill">Pill</option>
+          </select>
+        </label>
+      </div>
+      <p id="settings-status" class="preference-status" aria-live="polite"></p>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
